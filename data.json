@@ -260,7 +260,7 @@
         "Déclenchement": "Planifié",
         "Dépendance": "ExportHH",
         "Écrit vers": "Suivi des ventes (BDD), BQ ordres_ventes (WRITE_TRUNCATE)"
-      },
+      }
     },
     {
       "id": "scr_popina",
