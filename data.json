@@ -2,8 +2,8 @@
   "meta": {
     "titre": "Cartographie des flux",
     "sous_titre": "Maison Savary — pilotage data",
-    "version": 3,
-    "genere_le": "2026-09-12",
+    "version": 4,
+    "genere_le": "2026-09-19",
     "note": "Source de vérité de la carte. Editer ce fichier (nodes / edges) suffit, le visualiseur ne bouge pas."
   },
   "domaines": [
@@ -206,12 +206,9 @@
         "Fonction": "exportCommandesHH, journal des commandes MP de J-1, écriture Sheets + BQ, puis contrôle des hausses de prix et alerting veille / critique",
         "Déclenchement": "Quotidien",
         "Dépendance": "ExportHH",
-        "Écrit vers": "Suivi coûts MP (Historique), BQ commandes_MP, emails d'alerte"
-      },
-      "todo": [
-        "Statuts filtrés en liste noire (order_status !== 'Cancelled'). Recommandé : liste blanche (Issued / Done ou Validated) pour ne pas ingérer un statut inattendu.",
-        "insertBlobToBigQuery sans garde de schéma : un décalage de colonnes passe en silence. Ajouter un contrôle position / nom comme alignRowsToFields_ du script Production."
-      ]
+        "Écrit vers": "Suivi coûts MP (Historique), BQ commandes_MP, emails d'alerte",
+        "Contrat de structure": "Statuts en liste blanche (CONFIG.VALID_STATUSES : Validated, Issued, Edited), Cancelled exclu par construction. Schéma BQ fait foi, alignRowsToFields_ lève si colonne attendue manque."
+      }
     },
     {
       "id": "scr_production",
@@ -264,9 +261,6 @@
         "Dépendance": "ExportHH",
         "Écrit vers": "Suivi des ventes (BDD), BQ ordres_ventes (WRITE_TRUNCATE)"
       },
-      "todo": [
-        "Vérifier la liaison CSV vers BQ sur un champ quantité (INT64 vs NUMERIC). Exporter la table BQ sur Sheets, comparer à la version Sheets native, repérer l'écart, corriger le typage."
-      ]
     },
     {
       "id": "scr_popina",
